@@ -170,8 +170,14 @@
     @apply bg-background text-foreground text-courant;
   }
   html {
-    /* scroll-pt : une ancre ne passe pas sous la barre de navigation fixe */
-    @apply font-sans scroll-pt-16 lg:scroll-pt-20;
+    @apply font-sans;
+    /* Une ancre ne passe pas sous la barre de navigation fixe (64 px puis 80 px) */
+    scroll-padding-top: 4rem;
+  }
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-top: 5rem;
+    }
   }
   /* Titres en Bricolage Grotesque, texte courant en DM Sans */
   h1,

@@ -5,6 +5,7 @@ import { Conteneur } from "@/components/public/conteneur"
 import { Navigation } from "@/components/public/navigation"
 import { PiedDePage } from "@/components/public/pied-de-page"
 import { Section } from "@/components/public/section"
+import { Hero } from "@/components/public/sections/hero"
 import { Button } from "@/components/ui/button"
 import { Titre } from "@/components/ui/titre"
 
@@ -101,12 +102,15 @@ export default function Home() {
 
       {/* Marge haute égale à la hauteur de la barre fixe (64 px puis 80 px) */}
       <main className="pt-16 lg:pt-20">
+        <Hero />
+
         <Section fond="creme">
           <Conteneur className="mb-16">
             <p className="text-petit font-medium uppercase">
               Page provisoire · démonstration des composants
             </p>
-            <Titre niveau={1} className="mt-4">
+            {/* H2 : le seul H1 de la page est celui du Hero */}
+            <Titre niveau={2} className="mt-4">
               Composants de base FABIS
             </Titre>
           </Conteneur>

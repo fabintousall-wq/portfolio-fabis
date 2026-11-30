@@ -82,4 +82,27 @@ Lis CLAUDE.md et résume en 5 points les règles que tu dois respecter pour ce p
 
 ---
 
-## Entrée 4 — …
+## Entrée 4 — Étape 5b : navigation et pied de page (30 novembre 2026)
+
+- **Outil :** Claude Code
+- **Type :** l'un de mes meilleurs prompts (structure du cahier des charges, section 9)
+
+**Préparation :** mes 12 logos SVG d'origine avaient tous un fond plein, et certains utilisaient du noir pur, interdit par REGLES_DESIGN.md. Les versions utilisées sur le site ont été obtenues en retirant uniquement le rectangle de fond et en recadrant la zone vide autour du logo. Les tracés et les couleurs sont restés identiques. Les versions en noir ont été écartées.
+
+**Prompt :** structuré en 6 parties : contexte, règles à lire, objectif (navigation fixe, 5 liens, menu mobile plein écran sur Bordeaux, pied de page Bordeaux avec logo Crème, e-mail et LinkedIn), contraintes (couleurs des règles, jamais de Rose sur Bordeaux, clavier, 180–250 ms, réduire les animations), critères d'acceptation (logo net, menu fermable de 3 façons, focus visible, console vide, build sans erreur) et interdits (ne pas toucher l'étape 5a, pas de sections, aucune bibliothèque, pas de commit avant validation).
+
+**Résultat obtenu :** navigation et pied de page conformes. Pour le menu mobile, l'IA a réutilisé le composant Dialog déjà installé avec shadcn/ui, qui gère Échap, le blocage du défilement et le focus, plutôt que de tout recoder.
+
+**Problèmes détectés par l'IA pendant ses tests :**
+- dans le menu, le contour de focus clignotait en Rose pendant 200 ms avant de devenir Crème : la transition animait aussi la couleur du contour. Corrigé en limitant la transition à la couleur du texte ;
+- un avertissement de préchargement du logo dans la console. Corrigé.
+
+**Limite signalée par l'IA :** Lucide ne contient plus d'icônes de marques. Le lien LinkedIn est donc écrit en toutes lettres avec une flèche, ce qui respecte la règle « une seule bibliothèque d'icônes ».
+
+**Vérification :** contrôle du code (couleurs, icônes, aucune bibliothèque ajoutée) et test dans le navigateur, en mode ordinateur et en mode mobile 375 px : menu opaque sur Bordeaux, fermeture avec Échap, console sans erreur. Commit 3a4a849.
+
+**Ce que j'en retiens :** des critères d'acceptation précis (« se ferme de 3 façons », « console vide ») permettent à l'IA de se tester elle-même et de trouver des défauts invisibles à l'œil, comme un clignotement de 200 ms.
+
+---
+
+## Entrée 5 — …
