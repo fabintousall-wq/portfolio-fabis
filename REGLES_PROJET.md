@@ -1,0 +1,130 @@
+# REGLES_PROJET.md
+
+> Portfolio FABIS · Règles techniques
+> **Statut : BROUILLON v0, à valider par Fatou.**
+> Règle pour l'IA : lis ce fichier ET REGLES_DESIGN.md avant chaque tâche. En cas de doute, demande avant d'agir.
+
+---
+
+## 1. Stack technique retenue
+
+Stack recommandée par le cahier des charges, sans modification :
+
+| Domaine | Technologie |
+|---|---|
+| Framework | Next.js (App Router) + TypeScript |
+| Style | Tailwind CSS, configuré uniquement avec les valeurs de REGLES_DESIGN.md |
+| Composants | shadcn/ui |
+| Icônes | Lucide (`lucide-react`), seule bibliothèque autorisée |
+| Base de données | Supabase (PostgreSQL) |
+| Authentification | Supabase Auth (un seul compte administrateur) |
+| Stockage de fichiers | Supabase Storage (photos, images de projets, CV en PDF) |
+| Connexion à Supabase | `@supabase/ssr` (session par cookies, compatible App Router) |
+| Validation des données | Zod, côté formulaire ET côté serveur **[PROPOSITION]** |
+| Versionnement | Git + GitHub |
+| Hébergement | Vercel |
+| Outil de vibe coding | Claude Code |
+
+**Aucune autre bibliothèque ne doit être ajoutée sans l'accord explicite de Fatou.**
+
+## 2. Structure des dossiers **[PROPOSITION]**
+
+```
+/
+├── CLAUDE.md               ← lu automatiquement par Claude Code
+├── REGLES_DESIGN.md
+├── REGLES_PROJET.md
+├── README.md
+├── JOURNAL_PROMPTS.md
+├── app/
+│   ├── (public)/           ← pages visibles par tous
+│   │   ├── page.tsx        ← accueil (Hero, À propos, Compétences, Projets, Parcours, Contact)
+│   │   └── projets/[slug]/ ← page de détail d'un projet
+│   ├── admin/
+│   │   ├── login/          ← page de connexion
+│   │   └── (protege)/      ← toutes les pages admin, protégées
+│   └── not-found.tsx       ← page 404 personnalisée
+├── components/
+│   ├── ui/                 ← composants shadcn/ui
+│   ├── public/             ← sections du site public
+│   └── admin/              ← modules de l'admin
+├── lib/
+│   ├── supabase/           ← clients Supabase (navigateur, serveur)
+│   └── validations/        ← schémas Zod
+├── types/                  ← types TypeScript
+└── supabase/
+    └── migrations/         ← scripts SQL des tables et des règles RLS
+```
+
+## 3. Conventions de code **[PROPOSITION]**
+
+- **Fichiers et dossiers :** en minuscules avec tirets (`carte-projet.tsx`).
+- **Composants React :** en PascalCase (`CarteProjet`).
+- **Tables et colonnes de la base :** en français, sans accents, en snake_case (`liens_sociaux`, `date_debut`), comme dans le cahier des charges.
+- **Commentaires :** en français, courts, pour expliquer le « pourquoi ».
+- **Messages de commit :** en français, au format `type: description`. Exemples : `feat: section Hero`, `fix: validation du formulaire de contact`, `docs: README`.
+- **Un commit après chaque étape validée.**
+
+## 4. Règles de sécurité
+
+1. **Aucun secret dans le code, sur GitHub ni dans un prompt.**
+   - Les clés vont dans `.env.local` en local et dans les réglages Vercel en ligne.
+   - `.env.local` figure dans `.gitignore`.
+   - La clé `service_role` de Supabase n'est jamais utilisée dans le code envoyé au navigateur.
+2. **L'accès à l'Admin est protégé :**
+   - toute adresse `/admin` (sauf `/admin/login`) redirige vers la connexion si l'administrateur n'est pas connecté ;
+   - la vérification se fait côté serveur, pas seulement dans l'interface.
+3. **Les règles de sécurité par ligne (RLS) sont activées sur TOUTES les tables :**
+   - le public lit uniquement le contenu publié ;
+   - seul l'administrateur connecté crée, modifie ou supprime ;
+   - le public peut seulement *ajouter* un message de contact, jamais lire les messages.
+4. **Les saisies sont validées côté formulaire ET côté serveur** (Zod).
+5. **Les images envoyées sont limitées :** JPG, PNG ou WebP uniquement, 2 Mo maximum par fichier **[PROPOSITION]**. Le CV est accepté en PDF uniquement, 5 Mo maximum **[PROPOSITION]**.
+6. **Le formulaire de contact est protégé contre le spam :** champ piège invisible (honeypot) et limite de fréquence d'envoi **[PROPOSITION]**.
+7. **Les messages d'erreur sont neutres :** aucune information technique (requête SQL, nom de table, trace d'erreur) n'est affichée.
+8. **Les données personnelles réelles sont uniquement celles de Fatou.**
+
+## 5. Modèle de données et règles de gestion du contenu
+
+Tables (d'après le cahier des charges, section 7) :
+
+| Table | Contenu |
+|---|---|
+| `profil` | nom, titre, accroche, photo, texte « à propos », e-mail, WhatsApp, URL du CV |
+| `competences` | nom, catégorie, niveau, icône, ordre d'affichage |
+| `projets` | titre, slug, description courte, description longue, images, technologies, lien démo, lien code, statut publié/masqué, ordre |
+| `experiences` | intitulé, organisation, dates, description, type (expérience ou formation) |
+| `liens_sociaux` | réseau, URL, ordre |
+| `messages` | nom, e-mail, message, date, statut lu/non lu |
+| `apparence` | couleur d'accent (parmi celles autorisées), thème clair/sombre |
+| `seo` | titre du site, description, image de partage |
+
+Règles de gestion (obligatoires) :
+
+- Seul l'administrateur connecté peut créer, modifier ou supprimer du contenu.
+- Le public peut lire uniquement ce qui est publié.
+- Un projet masqué n'apparaît jamais sur le site public, y compris par son adresse directe.
+- Toute suppression demande une confirmation.
+- Les champs obligatoires sont validés côté formulaire et côté serveur.
+- **Tout contenu visible sur le site public doit être modifiable depuis l'Admin, sans toucher au code.**
+
+## 6. Règles de travail avec l'IA
+
+- **Un prompt = une tâche.** Ne jamais générer plusieurs sections ou modules à la fois.
+- **Avant de coder :** expliquer brièvement ce qui va être modifié.
+- **Après chaque tâche :** expliquer ce qui a changé et comment le tester.
+- **En cas d'erreur :** diagnostiquer et expliquer la cause AVANT de modifier le code.
+- **Toujours rester dans le périmètre demandé.**
+
+## 7. Interdits
+
+L'IA n'a PAS le droit de :
+
+- modifier un autre module ou une autre section que celui demandé ;
+- supprimer un fichier, une table ou des données sans confirmation explicite ;
+- ajouter une bibliothèque sans accord ;
+- écrire une clé, un mot de passe ou un secret dans le code ;
+- désactiver les règles RLS, même « temporairement » ;
+- contourner une erreur en supprimant une vérification de sécurité ;
+- faire un commit ou un push sans que Fatou l'ait demandé ;
+- déroger aux règles de REGLES_DESIGN.md.

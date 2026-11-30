@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Palette FABIS (REGLES_DESIGN.md, section 2).
+  On efface d'abord toutes les couleurs par défaut de Tailwind (zinc, black, white…)
+  pour qu'aucune couleur hors palette ne soit utilisable par erreur.
+*/
+@theme {
+  --color-*: initial;
+
+  /* 5 couleurs de l'identité FABIS [OFFICIEL] */
+  --color-bordeaux: #3c181c;
+  --color-rose-bordeaux: #771430;
+  --color-creme: #f8e8d8;
+  --color-blanc-casse: #f5f5f5;
+  --color-bleu-nuit: #171e28;
+
+  /* Couleurs fonctionnelles : uniquement pour les messages d'état (section 2.3) */
+  --color-succes: #216b45;
+  --color-succes-fond: #e0e7e3;
+  --color-avertissement: #8a5a00;
+  --color-avertissement-fond: #eae6dc;
+  --color-erreur: #a3293d;
+  --color-erreur-fond: #ede1e3;
+}
+
+/* Jetons utilisés par les composants shadcn/ui, reliés aux variables ci-dessous */
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-bricolage);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Thème clair : fonds Crème, texte et boutons Bordeaux, accents Rose bordeaux */
+:root {
+  --radius: 0.25rem; /* 4 px, arrondi maximal des boutons */
+
+  --background: var(--color-creme);
+  --foreground: var(--color-bordeaux);
+  --card: var(--color-blanc-casse);
+  --card-foreground: var(--color-bordeaux);
+  --popover: var(--color-blanc-casse);
+  --popover-foreground: var(--color-bordeaux);
+  --primary: var(--color-bordeaux);
+  --primary-foreground: var(--color-creme);
+  --secondary: var(--color-blanc-casse);
+  --secondary-foreground: var(--color-bordeaux);
+  --muted: var(--color-blanc-casse);
+  --muted-foreground: var(--color-bordeaux);
+  --accent: var(--color-rose-bordeaux);
+  --accent-foreground: var(--color-creme);
+  --destructive: var(--color-erreur);
+  --border: var(--color-bordeaux);
+  --input: var(--color-bordeaux);
+  --ring: var(--color-rose-bordeaux);
+  --chart-1: var(--color-bordeaux);
+  --chart-2: var(--color-rose-bordeaux);
+  --chart-3: var(--color-bleu-nuit);
+  --chart-4: var(--color-creme);
+  --chart-5: var(--color-blanc-casse);
+  --sidebar: var(--color-bordeaux);
+  --sidebar-foreground: var(--color-creme);
+  --sidebar-primary: var(--color-creme);
+  --sidebar-primary-foreground: var(--color-bordeaux);
+  --sidebar-accent: var(--color-creme);
+  --sidebar-accent-foreground: var(--color-bordeaux);
+  --sidebar-border: var(--color-creme);
+  --sidebar-ring: var(--color-creme);
+}
+
+/* Thème sombre (module Apparence) : fond Bleu nuit. Jamais de Rose bordeaux ici. */
+.dark {
+  --background: var(--color-bleu-nuit);
+  --foreground: var(--color-creme);
+  --card: var(--color-bleu-nuit);
+  --card-foreground: var(--color-creme);
+  --popover: var(--color-bleu-nuit);
+  --popover-foreground: var(--color-creme);
+  --primary: var(--color-creme);
+  --primary-foreground: var(--color-bordeaux);
+  --secondary: var(--color-bordeaux);
+  --secondary-foreground: var(--color-creme);
+  --muted: var(--color-bordeaux);
+  --muted-foreground: var(--color-creme);
+  --accent: var(--color-creme);
+  --accent-foreground: var(--color-bleu-nuit);
+  --destructive: var(--color-erreur);
+  --border: var(--color-creme);
+  --input: var(--color-creme);
+  --ring: var(--color-creme);
+  --chart-1: var(--color-creme);
+  --chart-2: var(--color-blanc-casse);
+  --chart-3: var(--color-bordeaux);
+  --chart-4: var(--color-creme);
+  --chart-5: var(--color-blanc-casse);
+  --sidebar: var(--color-bordeaux);
+  --sidebar-foreground: var(--color-creme);
+  --sidebar-primary: var(--color-creme);
+  --sidebar-primary-foreground: var(--color-bordeaux);
+  --sidebar-accent: var(--color-creme);
+  --sidebar-accent-foreground: var(--color-bordeaux);
+  --sidebar-border: var(--color-creme);
+  --sidebar-ring: var(--color-creme);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Titres en Bricolage Grotesque, texte courant en DM Sans */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}

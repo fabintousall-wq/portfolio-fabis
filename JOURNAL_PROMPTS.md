@@ -1,0 +1,57 @@
+# JOURNAL DE PROMPTS — Portfolio FABIS
+
+> Outil de vibe coding : Claude Code (application de bureau Claude, onglet Code)
+> Livrable demandé : mes 10 meilleurs prompts et 5 échecs analysés.
+> Pour chaque étape importante : prompt initial · résultat · problème · prompt amélioré · résultat final · vérification.
+
+---
+
+## Entrée 1 — Vérifier que les fichiers de règles sont chargés
+
+- **Étape du projet :** étape 3, mise en place
+- **Date :** 30 novembre 2026
+- **Type :** échec analysé, puis réussite
+
+**Prompt initial :**
+```
+Lis CLAUDE.md et résume en 5 points les règles que tu dois respecter pour ce projet. Ne crée et ne modifie aucun fichier.
+```
+
+**Résultat obtenu :** Claude Code répond qu'il n'existe aucun fichier CLAUDE.md dans le projet.
+
+**Problème rencontré :** la session était ouverte dans un autre dossier (« AFRISTORY CLAUDE TEST »), et non dans le dossier du portfolio. Point positif : l'IA n'a rien inventé. Elle a signalé l'absence du fichier et n'a créé aucun fichier.
+
+**Correction :** j'ai ouvert une nouvelle session dans le bon dossier (« Portfolio Fatou Bintou Sall ») et j'ai renvoyé le même prompt, sans le modifier.
+
+**Résultat final :** Claude Code résume les règles en 5 points. Il cite les 5 couleurs officielles, les polices Bricolage Grotesque et DM Sans, les arrondis (4 px et 6 px), les règles de sécurité et la règle « une tâche à la fois ».
+
+**Vérification :** le résumé reprend des informations qui se trouvent uniquement dans REGLES_DESIGN.md et REGLES_PROJET.md. Cela prouve que CLAUDE.md importe bien les deux fichiers de règles à chaque session.
+
+**Ce que j'en retiens :** avant de prompter, je vérifie toujours le dossier de travail (affiché en haut à droite, sous « Environnement »). Un bon prompt ne sert à rien s'il ne reçoit pas le bon contexte.
+
+---
+
+## Entrée 2 — Initialiser le projet (étape 4)
+
+- **Étape du projet :** étape 4, initialisation
+- **Date :** 30 novembre 2026
+- **Type :** prompt réussi du premier coup
+
+**Prompt :** structuré selon la section 9 du cahier des charges (contexte, règles, objectif, contraintes, critères de réussite, interdits). Il demande d'initialiser Next.js + TypeScript + Tailwind + shadcn/ui, de configurer exactement les 5 couleurs FABIS et les 3 couleurs d'état, et de charger les deux polices, sans créer de page ni faire de commit.
+
+**Résultat obtenu :** Next.js 16 et Tailwind 4 sont installés. Les couleurs sont configurées dans app/globals.css et toutes les couleurs par défaut de Tailwind sont supprimées. Les polices Bricolage Grotesque (600, 800) et DM Sans (400, 500) sont chargées dans app/layout.tsx. La compilation réussit.
+
+**Problème anticipé et géré :** create-next-app refuse un dossier déjà rempli. Comme le prompt l'exigeait, l'IA a généré le projet dans un dossier temporaire, puis l'a copié sans écraser mes fichiers .md.
+
+**Vérification :**
+- J'ai relu les codes couleurs dans app/globals.css : ils correspondent exactement à REGLES_DESIGN.md.
+- J'ai contrôlé les dépendances de package.json. Le paquet au nom inhabituel « cn » vient du dépôt officiel de shadcn-ui : ce n'est pas une bibliothèque inventée.
+- J'ai affiché la page sur http://localhost:3000.
+
+**Points restants signalés par l'IA :** la page d'exemple de Next.js contient encore deux gris hors palette, et le bouton shadcn d'exemple fait 32 px de haut au lieu de 48 px. Les deux seront traités à l'étape 5.
+
+**Ce que j'en retiens :** préciser les interdits (« ne crée aucune page », « ne fais aucun commit ») garde l'IA dans le périmètre demandé.
+
+---
+
+## Entrée 3 — …
