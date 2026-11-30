@@ -118,6 +118,7 @@ Règles d'utilisation :
 - **Police du texte :** DM Sans **[OFFICIEL]**
 - **Tailles (mobile → ordinateur) :**
   - Titre 1 : 40 px → 76 px **[VALIDÉ]**
+    - Exception : sur les écrans de moins de 360 px de large, le Titre 1 descend à 34 px pour qu'aucun mot long (ex. « Communication ») ne dépasse de l'écran. **[VALIDÉ le 30 novembre 2026]**
   - Titre 2 : 32 px → 48 px **[VALIDÉ, dans la plage 24–48 px]**
   - Titre 3 : 24 px → 32 px **[VALIDÉ, dans la plage 24–48 px]**
   - Texte courant : 16 px **[VALIDÉ]**

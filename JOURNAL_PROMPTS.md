@@ -105,4 +105,27 @@ Lis CLAUDE.md et résume en 5 points les règles que tu dois respecter pour ce p
 
 ---
 
-## Entrée 5 — …
+## Entrée 5 — Étape 6a : section Hero (30 novembre 2026)
+
+- **Outil :** Claude Code
+- **Type :** échec analysé (une vérification de l'IA s'est révélée fausse) et repositionnement
+
+**Contexte :** avant d'écrire le prompt, j'ai corrigé mon positionnement. Mon métier principal est la communication digitale ; le design graphique est une compétence complémentaire. Le Hero devait le refléter.
+
+**Prompt :** structure en 6 parties. Contenu exact imposé (titre « Communication digitale & stratégie de contenu », accroche, ligne complémentaire sur le design, 5 domaines dans mon ordre de priorité). Contraintes : un seul H1, aucune image, ne rien inventer (aucun chiffre, aucune référence client). Critères : titre sans débordement à 375 et 1280 px, clavier, contraste AA, build.
+
+**Résultat obtenu :** Hero typographique conforme. Les textes sont regroupés dans une constante pour être reliés à l'Admin plus tard. Le « & » est en Rose bordeaux, détecté automatiquement.
+
+**Problème découvert :** en testant le bouton « Voir mes projets », l'IA a constaté que la section passait sous la barre de navigation fixe. Or, à l'étape 5b, elle avait affirmé que ce comportement fonctionnait. Cause : le serveur de développement servait une ancienne version du CSS, si bien que le test précédent ne vérifiait pas réellement la règle.
+
+**Correction :** la règle de décalage a été réécrite en CSS simple, puis vérifiée après redémarrage du serveur : 64 px en mobile, 80 px sur ordinateur.
+
+**Limite signalée par l'IA :** sur un très petit écran (320 px, ancien iPhone SE), le mot « Communication » dépasse de la page. Confirmé lors de ma vérification. Décision à prendre, car la corriger demande une exception aux tailles de REGLES_DESIGN.md.
+
+**Vérification :** contrôle du code et test dans le navigateur à 1280, 375 et 320 px. Commit 958c21b.
+
+**Ce que j'en retiens :** une vérification affirmée par l'IA n'est pas une preuve. Un test doit être refait dans de bonnes conditions (serveur redémarré, page rechargée), et chaque nouvelle étape peut révéler un défaut de la précédente.
+
+---
+
+## Entrée 6 — …

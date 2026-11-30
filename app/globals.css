@@ -44,6 +44,17 @@
   --text-petit--line-height: 1.6;
 }
 
+/*
+  Exception du Titre 1 (REGLES_DESIGN.md, section 3) : sous 360 px de large,
+  34 px pour qu'aucun mot long (ex. « Communication ») ne dépasse de l'écran.
+  Au-dessus, la taille fluide 40 → 76 px reste inchangée.
+*/
+@media (width < 360px) {
+  :root {
+    --text-titre-1: 2.125rem; /* 34 px */
+  }
+}
+
 /* Jetons utilisés par les composants shadcn/ui, reliés aux variables ci-dessous */
 @theme inline {
   --font-*: initial;
