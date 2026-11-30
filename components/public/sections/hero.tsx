@@ -20,7 +20,7 @@ const CONTENU_HERO = {
   domaines: [
     "Stratégie de contenu",
     "Community management",
-    "Réseaux sociaux",
+    "Gestion de projets digitaux",
     "Création de contenu",
     "Design graphique",
   ],
