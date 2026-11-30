@@ -26,6 +26,22 @@
   --color-avertissement-fond: #eae6dc;
   --color-erreur: #a3293d;
   --color-erreur-fond: #ede1e3;
+
+  /*
+    Tailles des titres (section 3), fluides entre 640 px et 1280 px de large :
+    la taille mobile est atteinte à 640 px, la taille ordinateur à 1280 px.
+  */
+  --text-titre-1: clamp(2.5rem, 0.25rem + 5.625vw, 4.75rem); /* 40 → 76 px */
+  --text-titre-1--line-height: 1.05;
+  --text-titre-2: clamp(2rem, 1rem + 2.5vw, 3rem); /* 32 → 48 px */
+  --text-titre-2--line-height: 1.05;
+  --text-titre-3: clamp(1.5rem, 1rem + 1.25vw, 2rem); /* 24 → 32 px */
+  --text-titre-3--line-height: 1.05;
+  /* Texte courant 16 px et petit texte 14 px, hauteur de ligne 1,6 */
+  --text-courant: 1rem;
+  --text-courant--line-height: 1.6;
+  --text-petit: 0.875rem;
+  --text-petit--line-height: 1.6;
 }
 
 /* Jetons utilisés par les composants shadcn/ui, reliés aux variables ci-dessous */
@@ -151,7 +167,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground text-courant;
   }
   html {
     @apply font-sans;
@@ -164,5 +180,28 @@
   h5,
   h6 {
     @apply font-heading;
+  }
+
+  /* Focus visible (section 8) : contour de 3 px Rose bordeaux sur fond clair… */
+  :focus-visible {
+    outline: 3px solid var(--color-rose-bordeaux);
+    outline-offset: 2px;
+  }
+  /* …et Crème sur fond sombre (section Bordeaux ou thème Bleu nuit) */
+  .surface-sombre :focus-visible,
+  .dark :focus-visible {
+    outline-color: var(--color-creme);
+  }
+
+  /* Préférence « réduire les animations » (section 7) : aucune animation */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

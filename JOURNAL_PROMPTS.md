@@ -54,4 +54,32 @@ Lis CLAUDE.md et résume en 5 points les règles que tu dois respecter pour ce p
 
 ---
 
-## Entrée 3 — …
+## Entrée 3 — Composants de base avec la méthode CREATE (étape 5a)
+
+- **Étape du projet :** étape 5, structure et composants de base
+- **Date :** 30 novembre 2026
+- **Type :** l'un de mes meilleurs prompts (méthode CREATE imposée par le cahier des charges)
+
+**Prompt :** structuré en CREATE :
+- [C] rôle : développeur front-end spécialisé en design systems ;
+- [R] demande : bouton en 3 variantes avec version inversée, titres, conteneur, section, carte de projet, et une page provisoire de démonstration ;
+- [E] exemples de valeurs tirées de REGLES_DESIGN.md ;
+- [A] ajustements : adapter le bouton shadcn existant, contenus fictifs, préférence « réduire les animations » ;
+- [T] format : TypeScript commenté en français, sans commit ;
+- [E] extras : lister les valeurs avant de coder, expliquer les tests, interdits.
+
+**Résultat obtenu :** 5 composants et une page de démonstration. Avant de coder, l'IA a listé les valeurs qu'elle appliquait. Elle a mesuré le rendu dans le navigateur sur mobile (375 px) et sur ordinateur (1280 px).
+
+**Problème rencontré, détecté par l'IA elle-même :** sur fond Bordeaux, les liens des cartes s'affichaient en Rose bordeaux, ce que REGLES_DESIGN.md interdit (contraste de 1,4 : 1). La cause était un conflit entre classes CSS. L'IA l'a corrigé pendant sa propre vérification.
+
+**Problème repéré à ma relecture :** au survol, le bouton inversé passait en Rose bordeaux sur fond Bordeaux, presque invisible.
+
+**Prompt amélioré :** « Sur fond Bordeaux, au survol, le bouton principal inversé doit passer en fond Blanc cassé avec texte Bordeaux. Ne modifie rien d'autre. »
+
+**Vérification :** captures sur ordinateur et en mode mobile (F12, barre d'outils des appareils) : les boutons ont des coins de 4 px, les titres sont en Bricolage Grotesque, les cartes s'affichent sur une seule colonne en mobile.
+
+**Ce que j'en retiens :** les fichiers de règles servent aussi de grille de contrôle, à l'IA comme à moi. Une règle écrite (« jamais de Rose bordeaux sur Bordeaux ») permet de détecter une erreur qu'on n'aurait pas forcément vue.
+
+---
+
+## Entrée 4 — …

@@ -1,69 +1,125 @@
-import Image from "next/image";
+import { ArrowRight } from "lucide-react"
+
+import { CarteProjet } from "@/components/public/carte-projet"
+import { Conteneur } from "@/components/public/conteneur"
+import { Section } from "@/components/public/section"
+import { Button } from "@/components/ui/button"
+import { Titre } from "@/components/ui/titre"
+
+/*
+  PAGE PROVISOIRE DE DÉMONSTRATION (étape 5a).
+  Elle sert uniquement à contrôler les composants de base, sur fond clair
+  et sur fond Bordeaux. Tous les contenus sont fictifs et seront remplacés.
+*/
+
+// Contenus fictifs, clairement temporaires
+const projetsExemple = [
+  {
+    titre: "Projet exemple 1",
+    description:
+      "Description courte fictive. Ce texte sera remplacé par le résumé d'un vrai projet.",
+    technologies: ["Identité visuelle", "Print"],
+    lienDemo: "#",
+  },
+  {
+    titre: "Projet exemple 2",
+    description:
+      "Description courte fictive, un peu plus longue pour vérifier le retour à la ligne et la longueur maximale de 70 caractères.",
+    technologies: ["Direction artistique", "Web"],
+    lienDemo: "#",
+    lienCode: "#",
+  },
+  {
+    titre: "Projet exemple 3",
+    description: "Description courte fictive.",
+    technologies: ["Motion design"],
+  },
+]
+
+// Les 3 variantes du bouton, plus l'état désactivé
+function DemoBoutons({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button variant="principal" inverse={inverse}>
+        Bouton principal
+      </Button>
+      <Button variant="secondaire" inverse={inverse}>
+        Bouton secondaire
+      </Button>
+      <Button variant="texte" inverse={inverse}>
+        Bouton texte
+        <ArrowRight aria-hidden="true" />
+      </Button>
+      <Button variant="principal" inverse={inverse} disabled>
+        Désactivé
+      </Button>
+    </div>
+  )
+}
+
+// Démonstration complète d'un fond donné
+function DemoComposants({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <Conteneur className="flex flex-col gap-16">
+      <div className="flex flex-col gap-6">
+        <Titre niveau={1} as="h2">
+          Titre 1 exemple, éditorial et affirmé
+        </Titre>
+        <Titre niveau={2} as="h3">
+          Titre 2 exemple
+        </Titre>
+        <Titre niveau={3} as="h4">
+          Titre 3 exemple
+        </Titre>
+        <p className="max-w-[70ch]">
+          Texte courant fictif en DM Sans, 16 px, hauteur de ligne 1,6. Ce
+          paragraphe est limité à 70 caractères par ligne pour rester lisible
+          sur grand écran.
+        </p>
+        <p className="max-w-[70ch] text-petit">Petit texte fictif, 14 px.</p>
+      </div>
+
+      <DemoBoutons inverse={inverse} />
+
+      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {projetsExemple.map((projet) => (
+          <li key={projet.titre}>
+            <CarteProjet {...projet} inverse={inverse} />
+          </li>
+        ))}
+      </ul>
+    </Conteneur>
+  )
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <Section fond="creme">
+        <Conteneur className="mb-16">
+          <p className="text-petit font-medium uppercase">
+            Page provisoire · démonstration des composants
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+          <Titre niveau={1} className="mt-4">
+            Composants de base FABIS
+          </Titre>
+        </Conteneur>
+        <DemoComposants />
+      </Section>
+
+      <Section fond="blanc-casse">
+        <Conteneur className="flex flex-col gap-6">
+          <Titre niveau={2}>Section sur fond Blanc cassé</Titre>
+          <DemoBoutons />
+        </Conteneur>
+      </Section>
+
+      <Section fond="bordeaux">
+        <Conteneur className="mb-16">
+          <Titre niveau={2}>Section sur fond Bordeaux</Titre>
+        </Conteneur>
+        <DemoComposants inverse />
+      </Section>
+    </main>
+  )
 }

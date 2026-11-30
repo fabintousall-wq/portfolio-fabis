@@ -1,57 +1,95 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
-const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+/*
+  Bouton FABIS (REGLES_DESIGN.md, section 5), adapté du bouton shadcn/ui.
+  - 3 variantes : principal, secondaire, texte.
+  - `inverse` : version pour les sections sur fond Bordeaux, où le Bordeaux
+    serait invisible et le Rose bordeaux illisible (contraste 1,4 : 1).
+  Les effets de survol et de clic sont limités aux boutons actifs (`not-disabled`).
+*/
+const variantesBouton = cva(
+  [
+    "inline-flex shrink-0 items-center justify-center gap-2 font-sans text-courant font-medium whitespace-nowrap select-none",
+    // 48 px de haut minimum, aussi pour faciliter le toucher sur mobile
+    "min-h-12",
+    // Transition de 200 ms (plage validée : 180 à 250 ms)
+    "transition-[background-color,border-color,color,text-decoration-color,transform] duration-200 ease-out",
+    // Au clic : léger enfoncement (supprimé si « réduire les animations » est activé)
+    "not-disabled:active:scale-[0.98] motion-reduce:not-disabled:active:scale-100",
+    // Désactivé : opacité de 40 % et curseur interdit
+    "disabled:cursor-not-allowed disabled:opacity-40",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  ],
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+        // Fond Bordeaux, texte Crème, coins arrondis de 4 px
+        principal:
+          "rounded-[4px] bg-bordeaux px-6 text-creme not-disabled:hover:bg-rose-bordeaux",
+        // Contour Bordeaux de 1,5 px, fond transparent
+        secondaire:
+          "rounded-[4px] border-[1.5px] border-bordeaux bg-transparent px-6 text-bordeaux not-disabled:hover:border-rose-bordeaux not-disabled:hover:bg-rose-bordeaux not-disabled:hover:text-creme",
+        // Lien texte : Rose bordeaux souligné
+        texte:
+          "rounded-[4px] px-0 text-rose-bordeaux underline decoration-[1.5px] underline-offset-4 not-disabled:hover:text-bordeaux",
       },
-      size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
+      inverse: {
+        true: "",
+        false: "",
       },
     },
+    compoundVariants: [
+      // Sur fond Bordeaux : le bouton principal s'inverse (fond Crème, texte Bordeaux).
+      // Au survol, fond Blanc cassé : le Rose bordeaux serait peu visible sur Bordeaux.
+      {
+        variant: "principal",
+        inverse: true,
+        className:
+          "bg-creme text-bordeaux not-disabled:hover:bg-blanc-casse not-disabled:hover:text-bordeaux",
+      },
+      // Sur fond Bordeaux : contour et texte Crème
+      {
+        variant: "secondaire",
+        inverse: true,
+        className:
+          "border-creme text-creme not-disabled:hover:border-creme not-disabled:hover:bg-creme not-disabled:hover:text-bordeaux",
+      },
+      // Sur fond Bordeaux : liens en Crème souligné, jamais en Rose bordeaux
+      {
+        variant: "texte",
+        inverse: true,
+        className: "text-creme not-disabled:hover:text-blanc-casse",
+      },
+    ],
     defaultVariants: {
-      variant: "default",
-      size: "default",
+      variant: "principal",
+      inverse: false,
     },
   }
 )
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+/*
+  Classes du bouton, toujours fusionnées : la version inversée remplace
+  réellement les couleurs de base (sinon l'ordre du CSS déciderait).
+  À utiliser aussi pour donner l'apparence d'un bouton à un lien <a>.
+*/
+function buttonVariants(options?: VariantProps<typeof variantesBouton>) {
+  return cn(variantesBouton(options))
+}
+
+type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof variantesBouton>
+
+function Button({ className, variant, inverse, ...props }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(variantesBouton({ variant, inverse }), className)}
       {...props}
     />
   )
 }
 
 export { Button, buttonVariants }
+export type { ButtonProps }
