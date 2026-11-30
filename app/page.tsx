@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react"
 
 import { CarteProjet } from "@/components/public/carte-projet"
 import { Conteneur } from "@/components/public/conteneur"
+import { Navigation } from "@/components/public/navigation"
+import { PiedDePage } from "@/components/public/pied-de-page"
 import { Section } from "@/components/public/section"
 import { Button } from "@/components/ui/button"
 import { Titre } from "@/components/ui/titre"
@@ -94,32 +96,40 @@ function DemoComposants({ inverse = false }: { inverse?: boolean }) {
 
 export default function Home() {
   return (
-    <main>
-      <Section fond="creme">
-        <Conteneur className="mb-16">
-          <p className="text-petit font-medium uppercase">
-            Page provisoire · démonstration des composants
-          </p>
-          <Titre niveau={1} className="mt-4">
-            Composants de base FABIS
-          </Titre>
-        </Conteneur>
-        <DemoComposants />
-      </Section>
+    <>
+      <Navigation />
 
-      <Section fond="blanc-casse">
-        <Conteneur className="flex flex-col gap-6">
-          <Titre niveau={2}>Section sur fond Blanc cassé</Titre>
-          <DemoBoutons />
-        </Conteneur>
-      </Section>
+      {/* Marge haute égale à la hauteur de la barre fixe (64 px puis 80 px) */}
+      <main className="pt-16 lg:pt-20">
+        <Section fond="creme">
+          <Conteneur className="mb-16">
+            <p className="text-petit font-medium uppercase">
+              Page provisoire · démonstration des composants
+            </p>
+            <Titre niveau={1} className="mt-4">
+              Composants de base FABIS
+            </Titre>
+          </Conteneur>
+          <DemoComposants />
+        </Section>
 
-      <Section fond="bordeaux">
-        <Conteneur className="mb-16">
-          <Titre niveau={2}>Section sur fond Bordeaux</Titre>
-        </Conteneur>
-        <DemoComposants inverse />
-      </Section>
-    </main>
+        <Section fond="blanc-casse">
+          <Conteneur className="flex flex-col gap-6">
+            <Titre niveau={2}>Section sur fond Blanc cassé</Titre>
+            <DemoBoutons />
+          </Conteneur>
+        </Section>
+
+        {/* id provisoire : permet de tester le lien « Projets » du menu */}
+        <Section fond="bordeaux" id="projets">
+          <Conteneur className="mb-16">
+            <Titre niveau={2}>Section sur fond Bordeaux</Titre>
+          </Conteneur>
+          <DemoComposants inverse />
+        </Section>
+      </main>
+
+      <PiedDePage />
+    </>
   )
 }
