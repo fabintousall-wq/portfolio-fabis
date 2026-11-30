@@ -6,6 +6,7 @@ import { Navigation } from "@/components/public/navigation"
 import { PiedDePage } from "@/components/public/pied-de-page"
 import { Section } from "@/components/public/section"
 import { APropos } from "@/components/public/sections/a-propos"
+import { Competences } from "@/components/public/sections/competences"
 import { Hero } from "@/components/public/sections/hero"
 import { Button } from "@/components/ui/button"
 import { Titre } from "@/components/ui/titre"
@@ -105,6 +106,7 @@ export default function Home() {
       <main className="pt-16 lg:pt-20">
         <Hero />
         <APropos />
+        <Competences />
 
         <Section fond="creme">
           <Conteneur className="mb-16">
