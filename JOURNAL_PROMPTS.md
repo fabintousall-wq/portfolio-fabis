@@ -128,4 +128,23 @@ Lis CLAUDE.md et résume en 5 points les règles que tu dois respecter pour ce p
 
 ---
 
-## Entrée 6 — …
+## Entrée 6 — Étape 6b : section À propos (30 novembre 2026)
+
+- **Outil :** Claude Code
+- **Type :** l'un de mes meilleurs prompts (contenu imposé mot pour mot, règles éditoriales inscrites dans les fichiers de règles)
+
+**Préparation :** j'ai refusé le texte proposé et rédigé le mien, centré sur la communication digitale. J'ai ensuite inscrit mes règles éditoriales dans REGLES_PROJET.md (fil conducteur communication digitale, graphisme complémentaire, aucune invention, exclusion d'un projet) et créé CONTENU_SOURCE.md, source unique de tous les textes du site.
+
+**Prompt :** structure en 6 parties, avec la consigne « contenu à reprendre MOT POUR MOT, ne rien ajouter » et la demande de relire la nouvelle rubrique éditoriale.
+
+**Résultat obtenu :** section fond Bordeaux, texte Crème, mise en page éditoriale en deux colonnes sur ordinateur. Le texte affiché est identique, mot pour mot, à celui fourni (vérifié dans le navigateur). L'IA a aussi créé un composant d'apparition au défilement, réutilisable pour les sections suivantes.
+
+**Problèmes détectés par l'IA pendant ses tests :** le glissement ne s'animait pas (la transition visait la mauvaise propriété CSS pour Tailwind 4), et sur mobile l'apparition se déclenchait trop tard, laissant un grand vide. Elle a aussi constaté qu'un défilement simulé par script ne déclenchait pas l'apparition, et a refait le test avec un vrai défilement.
+
+**Vérification :** texte comparé mot pour mot, rendu contrôlé à 1280 px et en mobile. Commit a560902.
+
+**Ce que j'en retiens :** c'est moi qui définis l'identité et le contenu ; l'IA met en forme. Inscrire ces décisions dans les fichiers de règles évite de les répéter à chaque prompt.
+
+---
+
+## Entrée 7 — …

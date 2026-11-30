@@ -113,6 +113,7 @@ Règles de gestion (obligatoires) :
 - **Fil conducteur :** la communication digitale (stratégie de contenu, community management, gestion et animation des réseaux sociaux, création de contenu) est le métier principal présenté dans tout le portfolio.
 - **Graphisme :** le design graphique est présenté comme une compétence complémentaire. Il apparaît dans les compétences et les réalisations, sans jamais prendre le dessus sur la communication digitale.
 - **Aucune invention :** ne jamais inventer de missions, de responsabilités, de résultats, de chiffres, de dates ou de références clients. Seuls les textes fournis par Fatou sont utilisés.
+- **Source unique du contenu :** CONTENU_SOURCE.md, fourni par Fatou. Tout texte du site (parcours, domaines, projets, outils, langues) en est tiré ou validé par Fatou. Les projets académiques ou conceptuels sont toujours présentés comme tels.
 - **Exclusion :** Murid Pro Shop ne doit apparaître nulle part (textes, cartes de projets, exemples de réalisations, données de démonstration).
 
 ## 6. Règles de travail avec l'IA
