@@ -1,5 +1,6 @@
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Titre } from "@/components/ui/titre"
@@ -19,6 +20,14 @@ type CarteProjetProps = {
   image?: { src: string; alt: string }
   lienDemo?: string
   lienCode?: string
+  // Facultatifs (étape 6d) : affichés en petit texte au-dessus du titre
+  categorie?: string
+  statut?: string
+  mention?: string
+  // Lien interne vers la page détail, dans le même onglet
+  lienDetail?: string
+  // Nom de la liste lu par les lecteurs d'écran (ex. « Domaines »)
+  libelleListe?: string
   // À activer quand la carte est posée sur une section Bordeaux
   inverse?: boolean
   className?: string
@@ -31,9 +40,19 @@ function CarteProjet({
   image,
   lienDemo,
   lienCode,
+  categorie,
+  statut,
+  mention,
+  lienDetail,
+  libelleListe = "Technologies utilisées",
   inverse = false,
   className,
 }: CarteProjetProps) {
+  // « Catégorie · Statut », en ignorant les valeurs absentes
+  const surtitre = [categorie, statut].filter(Boolean).join(" · ")
+  // Mention affichée seulement si elle n'est pas déjà la catégorie
+  const mentionAAfficher = mention && mention !== categorie ? mention : null
+
   return (
     <article className={cn("group flex flex-col gap-4", className)}>
       {/* Cadre 4:3 : overflow-hidden garde l'agrandissement à l'intérieur */}
@@ -59,6 +78,12 @@ function CarteProjet({
       </div>
 
       <div className="flex flex-col gap-2">
+        {(surtitre || mentionAAfficher) && (
+          <div className="flex flex-col text-petit font-medium">
+            {surtitre && <p>{surtitre}</p>}
+            {mentionAAfficher && <p>{mentionAAfficher}</p>}
+          </div>
+        )}
         <Titre niveau={3} as="h3">
           {titre}
         </Titre>
@@ -67,7 +92,7 @@ function CarteProjet({
 
       {technologies.length > 0 && (
         <ul
-          aria-label="Technologies utilisées"
+          aria-label={libelleListe}
           className="flex flex-wrap gap-x-4 text-petit font-medium uppercase"
         >
           {technologies.map((techno) => (
@@ -76,8 +101,19 @@ function CarteProjet({
         </ul>
       )}
 
-      {(lienDemo || lienCode) && (
+      {(lienDetail || lienDemo || lienCode) && (
         <div className="flex flex-wrap gap-x-6">
+          {lienDetail && (
+            <Link
+              href={lienDetail}
+              className={buttonVariants({ variant: "texte", inverse })}
+            >
+              Voir le projet
+              {/* Précise le projet visé : plusieurs liens portent ce texte */}
+              <span className="sr-only"> {titre}</span>
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          )}
           {lienDemo && (
             <a
               href={lienDemo}

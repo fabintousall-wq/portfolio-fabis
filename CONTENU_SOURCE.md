@@ -144,3 +144,48 @@ Français : langue de travail.
 Wolof : langue parlée.
 
 Anglais : notions.
+---
+
+## SÉLECTION DE PROJETS DU PORTFOLIO (validée par Fatou le 30 novembre 2026)
+
+Seuls ces 5 projets apparaissent sur le site public. Rédaction à partir des indications de Fatou, sans ajout.
+Catégories possibles : Expérience professionnelle · Projet personnel · Projet académique.
+Aucun de ces projets ne doit être présenté comme un produit lancé ou terminé s'il ne l'est pas.
+
+### 1. Ndajjé Digital
+- **Catégorie :** Projet personnel (projet d'équipe)
+- **Statut :** En cours
+- **Résumé :** Initiative consacrée aux rencontres, à l'apprentissage et au partage d'expériences autour du numérique.
+- **Mes contributions :** création de l'identité visuelle ; participation à la structuration du projet ; communication digitale ; préparation des formations ; suivi du développement.
+- **Domaines :** Communication digitale · Identité visuelle
+
+### 2. Centre KINTÉ
+- **Catégorie :** Expérience professionnelle
+- **Statut :** Stage en cours
+- **Rôle :** Community manager
+- **Résumé :** Préparation et structuration de la communication digitale du centre, en phase de pré-lancement.
+- **Mes contributions :** structuration de la communication digitale ; conception de supports visuels ; création du calendrier éditorial ; préparation des contenus ; accompagnement de la communication pré-lancement.
+- **Domaines :** Community management · Communication digitale
+
+### 3. WEFËS
+- **Catégorie :** Projet académique
+- **Résumé :** Conception d'une agence créative, autour de la rencontre entre le collectif et l'audace.
+- **Mes contributions :** création du concept d'agence ; recherche de naming ; positionnement ; identité visuelle et déclinaison sur différents supports ; stratégie de communication ; calendrier éditorial ; reporting ; veille.
+- **Domaines :** Stratégie de communication · Identité visuelle
+
+### 4. JOJ Dakar 2026
+- **Catégorie :** Projet académique, non officiel
+- **Mention obligatoire :** « Projet académique, non officiel », sans lien avec le comité d'organisation.
+- **Résumé :** Proposition d'identité visuelle pour les Jeux Olympiques de la Jeunesse Dakar 2026, réalisée dans un cadre académique.
+- **Mes contributions :** recherche et benchmark ; concept créatif ; identité visuelle ; mascotte ; charte graphique ; déclinaisons sur supports imprimés et digitaux ; création de contenu.
+- **Domaines :** Identité visuelle · Création de contenu
+
+### 5. SenGaming
+- **Catégorie :** Projet personnel
+- **Statut :** En conception
+- **Résumé :** Projet de plateforme gaming et eSport destinée à l'écosystème des joueurs au Sénégal.
+- **Mes contributions :** réflexion sur le concept ; définition des fonctionnalités ; cahier des charges ; conception UX/UI de la plateforme ; création de l'identité visuelle.
+- **Domaines :** Conception digitale · UX/UI
+
+### Projets masqués
+Xel ak Jëf, O'Gourmet, MonDéclic, Et après le bac ?, Casamançaise et Production audiovisuelle ne sont pas affichés sur le site public. Ils pourront être ajoutés plus tard depuis l'Admin avec le statut « masqué », puis publiés si Fatou le décide.

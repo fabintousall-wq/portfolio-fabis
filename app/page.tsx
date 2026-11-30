@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react"
 
-import { CarteProjet } from "@/components/public/carte-projet"
 import { Conteneur } from "@/components/public/conteneur"
 import { Navigation } from "@/components/public/navigation"
 import { PiedDePage } from "@/components/public/pied-de-page"
@@ -8,6 +7,7 @@ import { Section } from "@/components/public/section"
 import { APropos } from "@/components/public/sections/a-propos"
 import { Competences } from "@/components/public/sections/competences"
 import { Hero } from "@/components/public/sections/hero"
+import { Projets } from "@/components/public/sections/projets"
 import { Button } from "@/components/ui/button"
 import { Titre } from "@/components/ui/titre"
 
@@ -16,30 +16,6 @@ import { Titre } from "@/components/ui/titre"
   Elle sert uniquement à contrôler les composants de base, sur fond clair
   et sur fond Bordeaux. Tous les contenus sont fictifs et seront remplacés.
 */
-
-// Contenus fictifs, clairement temporaires
-const projetsExemple = [
-  {
-    titre: "Projet exemple 1",
-    description:
-      "Description courte fictive. Ce texte sera remplacé par le résumé d'un vrai projet.",
-    technologies: ["Identité visuelle", "Print"],
-    lienDemo: "#",
-  },
-  {
-    titre: "Projet exemple 2",
-    description:
-      "Description courte fictive, un peu plus longue pour vérifier le retour à la ligne et la longueur maximale de 70 caractères.",
-    technologies: ["Direction artistique", "Web"],
-    lienDemo: "#",
-    lienCode: "#",
-  },
-  {
-    titre: "Projet exemple 3",
-    description: "Description courte fictive.",
-    technologies: ["Motion design"],
-  },
-]
 
 // Les 3 variantes du bouton, plus l'état désactivé
 function DemoBoutons({ inverse = false }: { inverse?: boolean }) {
@@ -85,14 +61,6 @@ function DemoComposants({ inverse = false }: { inverse?: boolean }) {
       </div>
 
       <DemoBoutons inverse={inverse} />
-
-      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {projetsExemple.map((projet) => (
-          <li key={projet.titre}>
-            <CarteProjet {...projet} inverse={inverse} />
-          </li>
-        ))}
-      </ul>
     </Conteneur>
   )
 }
@@ -107,6 +75,7 @@ export default function Home() {
         <Hero />
         <APropos />
         <Competences />
+        <Projets />
 
         <Section fond="creme">
           <Conteneur className="mb-16">
@@ -128,8 +97,7 @@ export default function Home() {
           </Conteneur>
         </Section>
 
-        {/* id provisoire : permet de tester le lien « Projets » du menu */}
-        <Section fond="bordeaux" id="projets">
+        <Section fond="bordeaux">
           <Conteneur className="mb-16">
             <Titre niveau={2}>Section sur fond Bordeaux</Titre>
           </Conteneur>
