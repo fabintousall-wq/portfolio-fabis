@@ -108,6 +108,13 @@ Règles de gestion (obligatoires) :
 - Les champs obligatoires sont validés côté formulaire et côté serveur.
 - **Tout contenu visible sur le site public doit être modifiable depuis l'Admin, sans toucher au code.**
 
+### Positionnement et règles éditoriales **[VALIDÉ le 30 novembre 2026]**
+
+- **Fil conducteur :** la communication digitale (stratégie de contenu, community management, gestion et animation des réseaux sociaux, création de contenu) est le métier principal présenté dans tout le portfolio.
+- **Graphisme :** le design graphique est présenté comme une compétence complémentaire. Il apparaît dans les compétences et les réalisations, sans jamais prendre le dessus sur la communication digitale.
+- **Aucune invention :** ne jamais inventer de missions, de responsabilités, de résultats, de chiffres, de dates ou de références clients. Seuls les textes fournis par Fatou sont utilisés.
+- **Exclusion :** Murid Pro Shop ne doit apparaître nulle part (textes, cartes de projets, exemples de réalisations, données de démonstration).
+
 ## 6. Règles de travail avec l'IA
 
 - **Un prompt = une tâche.** Ne jamais générer plusieurs sections ou modules à la fois.

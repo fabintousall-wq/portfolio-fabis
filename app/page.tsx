@@ -5,6 +5,7 @@ import { Conteneur } from "@/components/public/conteneur"
 import { Navigation } from "@/components/public/navigation"
 import { PiedDePage } from "@/components/public/pied-de-page"
 import { Section } from "@/components/public/section"
+import { APropos } from "@/components/public/sections/a-propos"
 import { Hero } from "@/components/public/sections/hero"
 import { Button } from "@/components/ui/button"
 import { Titre } from "@/components/ui/titre"
@@ -103,6 +104,7 @@ export default function Home() {
       {/* Marge haute égale à la hauteur de la barre fixe (64 px puis 80 px) */}
       <main className="pt-16 lg:pt-20">
         <Hero />
+        <APropos />
 
         <Section fond="creme">
           <Conteneur className="mb-16">
