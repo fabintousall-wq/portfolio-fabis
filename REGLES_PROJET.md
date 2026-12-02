@@ -16,6 +16,8 @@ Stack recommandée par le cahier des charges, sans modification :
 | Style | Tailwind CSS, configuré uniquement avec les valeurs de REGLES_DESIGN.md |
 | Composants | shadcn/ui |
 | Icônes | Lucide (`lucide-react`), seule bibliothèque autorisée |
+| Animations | GSAP + ScrollTrigger (`gsap`, `@gsap/react`) **[accord de Fatou, 2 décembre 2026]** |
+| Défilement adouci | Lenis (`lenis`) **[accord de Fatou, 2 décembre 2026]** |
 | Base de données | Supabase (PostgreSQL) |
 | Authentification | Supabase Auth (un seul compte administrateur) |
 | Stockage de fichiers | Supabase Storage (photos, images de projets, CV en PDF) |

@@ -121,6 +121,7 @@ Règles d'utilisation :
     - Exception : sur les écrans de moins de 360 px de large, le Titre 1 descend à 34 px pour qu'aucun mot long (ex. « Communication ») ne dépasse de l'écran. **[VALIDÉ le 30 novembre 2026]**
   - Titre 2 : 32 px → 48 px **[VALIDÉ, dans la plage 24–48 px]**
   - Titre 3 : 24 px → 32 px **[VALIDÉ, dans la plage 24–48 px]**
+  - Titre d'affiche **[VALIDÉ par Fatou le 2 décembre 2026]** : titres de section monumentaux en Bricolage Grotesque 800, taille fluide de 40 px (écran de 360 px) à 128 px (écran de 1440 px et plus), interligne 0,95. Deux reliefs possibles, par ombre en escalier sans flou : **relief clair** (texte Crème, escalier Rose bordeaux puis Bordeaux, sur fond sombre) et **relief foncé** (texte Bordeaux, escalier Rose bordeaux, sur fond clair). Jamais sur le texte courant.
   - Texte courant : 16 px **[VALIDÉ]**
   - Petit texte : 14 px **[VALIDÉ]**
 - **Graisses autorisées :** Bricolage Grotesque 600 et 800 ; DM Sans 400 et 500 **[VALIDÉ]**

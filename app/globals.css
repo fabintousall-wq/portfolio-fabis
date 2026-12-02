@@ -42,6 +42,42 @@
   --text-courant--line-height: 1.6;
   --text-petit: 0.875rem;
   --text-petit--line-height: 1.6;
+
+  /*
+    Titre d'affiche [VALIDÉ par Fatou le 2 décembre 2026] : titres de
+    section monumentaux, 40 px à 360 px de large → 128 px à 1440 px et plus.
+  */
+  --text-titre-affiche: clamp(2.5rem, 0.6667rem + 8.1481vw, 8rem);
+  --text-titre-affiche--line-height: 0.95;
+
+  /* Rayon des panneaux qui se recouvrent (36 px, coins du haut) */
+  --radius-panneau: 2.25rem;
+}
+
+/*
+  Titres en relief (maquette docs/maquette/prototype-v3.html) : une ombre
+  en escalier, sans flou, uniquement avec les couleurs FABIS.
+  Réservés aux titres d'affiche, jamais au texte courant.
+*/
+/* Fond sombre : texte Crème, escalier Rose bordeaux puis Bordeaux */
+@utility relief-clair {
+  color: var(--color-creme);
+  text-shadow:
+    1px 1px 0 var(--color-rose-bordeaux),
+    2px 2px 0 var(--color-rose-bordeaux),
+    3px 3px 0 var(--color-rose-bordeaux),
+    4px 4px 0 var(--color-rose-bordeaux),
+    5px 5px 0 var(--color-bordeaux),
+    6px 6px 0 var(--color-bordeaux);
+}
+/* Fond clair : texte Bordeaux, escalier Rose bordeaux */
+@utility relief-fonce {
+  color: var(--color-bordeaux);
+  text-shadow:
+    1px 1px 0 var(--color-rose-bordeaux),
+    2px 2px 0 var(--color-rose-bordeaux),
+    3px 3px 0 var(--color-rose-bordeaux),
+    4px 4px 0 var(--color-rose-bordeaux);
 }
 
 /*
