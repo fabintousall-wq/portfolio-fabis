@@ -108,6 +108,39 @@ Règles de gestion (obligatoires) :
 - Les champs obligatoires sont validés côté formulaire et côté serveur.
 - **Tout contenu visible sur le site public doit être modifiable depuis l'Admin, sans toucher au code.**
 
+### Fonctionnalités Admin ajoutées par le coach **[OBLIGATOIRE, consigne du 2 décembre 2026]**
+
+Ces fonctionnalités s'ajoutent au cahier des charges du PDF. Elles sont obligatoires.
+
+1. **Gestion personnelle des cours et ressources**
+   - Uploader ses propres supports de cours, documents et fichiers pédagogiques.
+   - Ajouter des ressources externes sous forme de liens (YouTube, articles, tutoriels, plateformes de formation, etc.).
+   - Organiser les ressources par module, thématique et compétence.
+   - Consulter, modifier et supprimer ses ressources depuis l'Admin.
+2. **Mode maintenance** : l'activer ou le désactiver depuis l'Admin.
+3. **Badge de statut sur le profil** : en poste, en stage, disponible, ou disponible en freelance.
+4. **Gestion des certifications et attestations**
+   - Ajouter des certifications obtenues.
+   - Uploader les attestations et certificats.
+   - Ajouter un lien de vérification (champ facultatif).
+   - Indiquer la date d'obtention.
+   - Choisir les certifications affichées sur le portfolio.
+
+Tables et stockage **[PROPOSITION, à valider avant de coder]** :
+
+| Table | Contenu |
+|---|---|
+| `ressources` | titre, type (fichier ou lien), URL du fichier (Supabase Storage) ou lien externe, module, thématique, compétence, description, date |
+| `certifications` | intitulé, organisme, date d'obtention, URL de l'attestation (Supabase Storage), lien de vérification (facultatif), affichée sur le portfolio (oui/non), ordre |
+| `parametres_site` | mode maintenance (oui/non), message de maintenance |
+| `profil` (ajout) | statut : `en_poste`, `en_stage`, `disponible`, `disponible_freelance` |
+
+Règles associées :
+- Les fichiers sont stockés dans Supabase Storage ; types et tailles de fichiers limités et vérifiés côté serveur.
+- Les ressources sont privées (visibles seulement dans l'Admin) sauf décision contraire de Fatou.
+- En mode maintenance, le site public affiche une page de maintenance ; l'Admin et `/admin/login` restent accessibles.
+- Seules les certifications marquées « affichée » apparaissent sur le site public.
+
 ### Positionnement et règles éditoriales **[VALIDÉ le 30 novembre 2026]**
 
 - **Fil conducteur :** la communication digitale (stratégie de contenu, community management, gestion et animation des réseaux sociaux, création de contenu) est le métier principal présenté dans tout le portfolio.

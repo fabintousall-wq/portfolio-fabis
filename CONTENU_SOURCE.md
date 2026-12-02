@@ -189,3 +189,26 @@ Aucun de ces projets ne doit être présenté comme un produit lancé ou termin�
 
 ### Projets masqués
 Xel ak Jëf, O'Gourmet, MonDéclic, Et après le bac ?, Casamançaise et Production audiovisuelle ne sont pas affichés sur le site public. Ils pourront être ajoutés plus tard depuis l'Admin avec le statut « masqué », puis publiés si Fatou le décide.
+
+---
+
+## FORMATIONS ET EXPÉRIENCES (fournies par Fatou le 30 novembre 2026)
+
+Les éléments marqués « à confirmer » ne doivent pas être complétés par supposition.
+
+### Expériences
+| Structure | Poste | Dates |
+|---|---|---|
+| Centre KINTÉ | Stagiaire Community manager | novembre 2026 – aujourd'hui |
+| ATAABA Entreprise | Stagiaire Community manager | janvier 2025 – juin 2025 |
+| Adashu | Community manager | 2024 – 2025 |
+| Game Flex | Community manager | 2023 – 2025 |
+
+### Formations
+| Organisme | Intitulé | Dates |
+|---|---|---|
+| Orange Digital Center | Référent digital | février 2026 – aujourd'hui |
+| à confirmer | Gestion de projet | février 2026 (fin ou durée à confirmer) |
+| à confirmer | Product Ownership | à confirmer |
+| Sup'Imax | Marketing digital (formation professionnelle de 6 mois) | période à confirmer |
+| Bakeli School | Développement web (formation professionnelle de 6 mois) | période à confirmer |

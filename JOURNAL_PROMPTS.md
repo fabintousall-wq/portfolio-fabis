@@ -147,4 +147,34 @@ Lis CLAUDE.md et résume en 5 points les règles que tu dois respecter pour ce p
 
 ---
 
-## Entrée 7 — …
+## Entrée 7 — Étape 6d : section Projets (30 novembre 2026)
+
+- **Outil :** Claude Code
+- **Type :** l'un de mes meilleurs prompts (source unique de contenu + modification de composant expliquée avant d'être faite)
+
+**Préparation :** j'ai défini moi-même la sélection définitive de 5 projets, leur catégorie (expérience professionnelle, projet personnel, projet académique) et leur statut réel (en cours, stage en cours, en conception). Six autres projets sont masqués. Les fiches ont été rédigées dans CONTENU_SOURCE.md à partir de mes indications, sans ajout. Pour JOJ Dakar 2026, la mention « Projet académique, non officiel » est obligatoire, afin de ne pas laisser croire à une commande du comité d'organisation.
+
+**Prompt :** structure en 6 parties. Points clés : fichier de données séparé qui suit la future table Supabase ; textes repris mot pour mot ; consigne « si le composant CarteProjet doit changer, explique la modification minimale AVANT de la faire » ; aucun projet présenté comme lancé.
+
+**Résultat obtenu :** 5 cartes sur fond Bordeaux, avec catégorie et statut. L'IA a d'abord expliqué pourquoi la carte devait évoluer (pas d'emplacement pour la catégorie, liens uniquement externes, libellé d'accessibilité inadapté), puis n'a ajouté que des options facultatives. Elle a vérifié automatiquement 56 textes par rapport à la source.
+
+**Problème anticipé par l'IA :** la table projets prévue dans REGLES_PROJET.md ne contient pas les colonnes catégorie, rôle, résumé, contributions, domaines et mention. À corriger à l'étape 8 (schéma de base de données).
+
+**Vérification :** textes des 5 cartes comparés à CONTENU_SOURCE.md, rendu contrôlé à 1280 px. Commit 6ea9bfb.
+
+**Ce que j'en retiens :** demander à l'IA d'expliquer une modification avant de la faire me permet de garder le contrôle sur les composants déjà validés.
+
+---
+
+## Entrée 8 — Prototype construit avant le cadrage (2 décembre 2026)
+
+- **Outil :** Claude Code
+- **Type :** échec analysé
+
+**Ce qui s'est passé :** plusieurs versions du prototype ont été rejetées. Le rendu faisait « PowerPoint », le visage de la mascotte était coupé, et le logo et la typographie avaient été oubliés.
+
+**Cause :** on a construit l'interface avant d'avoir fixé la direction et les références.
+
+**Correction :** j'ai d'abord fixé la direction dans DIRECTION_MOUVEMENT.md (références, mouvement, mise en scène de chaque section), puis j'ai validé une maquette de référence, docs/maquette/prototype-v3.html. J'ai ensuite fixé l'ordre de construction dans PLAN_CONSTRUCTION.md. Ces trois documents ont été validés le 2 décembre 2026.
+
+**Ce que j'en retiens :** cadrer d'abord (références, mouvement, contenus), prototyper ensuite, coder enfin.
