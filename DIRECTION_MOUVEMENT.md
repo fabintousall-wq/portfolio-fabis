@@ -33,7 +33,7 @@ Le visiteur ne « passe pas d'écran en écran » : il descend dans un espace o�
 
 | Principe | Application |
 |---|---|
-| **Chevauchement** | Chaque section commence **sous** la précédente et la recouvre en montant (panneau à coins arrondis de 32 px en haut, ombre de contact légère). Jamais de coupure nette entre deux fonds. |
+| **Chevauchement** | Chaque section commence **sous** la précédente et la recouvre en montant (panneau à coins arrondis de 36 px en haut, ombre de contact légère). Jamais de coupure nette entre deux fonds. |
 | **Pas d'accrochage** | Aucun défilement par « pages ». Défilement libre et fluide (voir § 9, défilement adouci). |
 | **Fil visuel** | Les mêmes éléments reviennent : la fleur FABIS (pétales du logo), le rose bordeaux, la mascotte. Le visiteur reconnaît le même univers du début à la fin. |
 | **Transitions liées au défilement** | Les changements (couleur de fond, taille du titre, position de la mascotte) suivent la molette en continu (« scrub »), au lieu de se déclencher d'un coup. |

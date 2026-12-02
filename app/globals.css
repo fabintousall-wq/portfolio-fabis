@@ -52,6 +52,14 @@
 
   /* Rayon des panneaux qui se recouvrent (36 px, coins du haut) */
   --radius-panneau: 2.25rem;
+
+  /* Rotation continue lente de la fleur FABIS (classe animate-tourne) */
+  --animate-tourne: tourne 9s linear infinite;
+  @keyframes tourne {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 /*
@@ -245,6 +253,14 @@
   .surface-sombre :focus-visible,
   .dark :focus-visible {
     outline-color: var(--color-creme);
+  }
+
+  /* Curseur fleur actif (souris uniquement) : le curseur système est masqué */
+  .curseur-fleur,
+  .curseur-fleur a,
+  .curseur-fleur button,
+  .curseur-fleur label {
+    cursor: none;
   }
 
   /* Préférence « réduire les animations » (section 7) : aucune animation */

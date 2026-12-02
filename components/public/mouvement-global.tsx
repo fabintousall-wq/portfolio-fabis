@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import Lenis from "lenis"
 import "lenis/dist/lenis.css"
 
+import { enregistrerLenis } from "@/lib/defilement"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
 import { useReduitMouvement } from "@/lib/hooks/use-reduit-mouvement"
 
@@ -22,6 +23,8 @@ function MouvementGlobal() {
     if (reduit) return
 
     const lenis = new Lenis({ lerp: 0.09 })
+    // Rendu disponible pour les liens de navigation (lib/defilement.ts)
+    enregistrerLenis(lenis)
 
     // Chaque déplacement de Lenis met à jour les déclencheurs GSAP
     lenis.on("scroll", ScrollTrigger.update)
@@ -34,6 +37,7 @@ function MouvementGlobal() {
     return () => {
       gsap.ticker.remove(avancer)
       gsap.ticker.lagSmoothing(500, 33)
+      enregistrerLenis(null)
       lenis.destroy()
     }
   }, [reduit])
