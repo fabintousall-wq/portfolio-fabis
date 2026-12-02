@@ -145,6 +145,11 @@ Règles d'utilisation :
   - secondaire : contour Bordeaux de 1,5 px, fond transparent **[VALIDÉ]** ;
   - texte : Rose bordeaux souligné **[VALIDÉ]**.
   - États **[VALIDÉ]** : au survol, fond Rose bordeaux ; au clic, léger enfoncement (scale 0,98) ; désactivé, opacité de 40 % et curseur interdit. Transition de 180 à 250 ms **[VALIDÉ]**.
+- **Pilules de la direction de mouvement [VALIDÉ par Fatou le 2 décembre 2026]** (maquette docs/maquette/prototype-v3.html) : exception à l'arrondi de 4 px, limitée à ces éléments, qui sont entièrement arrondis (forme de pilule) :
+  - **bouton fleur** : pilule de 48 px de haut minimum avec un texte et un rond contenant la fleur FABIS ; pilule Crème sur fond sombre, pilule Bordeaux sur fond clair. Au survol et au focus, le fond Rose bordeaux monte depuis le bas et le texte passe en Crème. Sur la pilule Bordeaux, le rond est Crème (jamais de Rose bordeaux sur Bordeaux) ;
+  - **menu de l'entête** (ordinateur) et sa **pastille** Rose bordeaux qui glisse sous le lien actif ; le texte posé sur la pastille est toujours Crème (contraste de 9,1 : 1) ;
+  - **boutons « Menu » et « Fermer »** du menu mobile (contour de 1,5 px).
+  - Les autres boutons (principal, secondaire, texte) gardent l'arrondi de 4 px.
 - **Cartes de projet :** coins arrondis de 6 px maximum **[VALIDÉ]**. Le visuel occupe la majeure partie de la carte, au format 4:3 **[VALIDÉ]**, suivi du titre, d'une description courte, des technologies et des liens. Pas d'ombre par défaut ; au survol, l'image s'agrandit légèrement dans son cadre **[VALIDÉ]**.
 - **Page de détail d'un projet (présentation immersive) [VALIDÉ] :** grand visuel d'ouverture en pleine largeur, titre monumental en Bricolage Grotesque, puis un récit en blocs (contexte, démarche, réalisation) qui alterne texte et grands visuels. Lien vers le projet suivant en bas de page.
 - **Formulaires [VALIDÉ] :** étiquette toujours visible au-dessus du champ, champs de 48 px de haut avec bordure de 1,5 px Bordeaux et coins arrondis de 4 px. Le message d'erreur s'affiche sous le champ, avec icône et texte (voir section 2.3).
@@ -213,8 +218,8 @@ L'IA n'a PAS le droit de :
 - recréer, redessiner ou déformer le logo ou le symbole ;
 - inventer un pattern et le présenter comme officiel ;
 - modifier l'apparence de la mascotte ;
-- utiliser du Rose bordeaux sur fond Bordeaux ou Bleu nuit ;
-- dépasser 6 px d'arrondi pour les cartes et 4 px pour les boutons ;
+- utiliser du Rose bordeaux sur fond Bordeaux ou Bleu nuit (seule exception : la pastille du menu de l'entête, qui porte toujours un texte Crème, voir section 5) ;
+- dépasser 6 px d'arrondi pour les cartes et 4 px pour les boutons (seule exception : les pilules validées de la section 5) ;
 - utiliser des icônes d'une autre bibliothèque que celle retenue ;
 - produire une mise en page générique ou un template reconnaissable ;
 - employer un ton commercial, des expressions génériques ou des promesses exagérées dans les textes ;
