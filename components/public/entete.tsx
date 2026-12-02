@@ -212,7 +212,7 @@ function Entete() {
               onClick={(e) => allerA(e, lien.id)}
               aria-current={actif === lien.id ? "true" : undefined}
               className={cn(
-                "relative z-10 inline-flex min-h-10 items-center rounded-full px-3 text-petit font-medium min-[1024px]:px-4",
+                "relative z-10 inline-flex min-h-10 items-center rounded-full px-3 text-petit font-medium whitespace-nowrap min-[1024px]:px-4",
                 "underline-offset-4 transition-[color] duration-300 ease-out hover:underline",
                 // Lien actif : Crème sur la pastille Rose bordeaux
                 actif === lien.id && "text-creme hover:no-underline"

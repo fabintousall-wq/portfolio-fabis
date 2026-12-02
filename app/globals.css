@@ -50,6 +50,14 @@
   --text-titre-affiche: clamp(2.5rem, 0.6667rem + 8.1481vw, 8rem);
   --text-titre-affiche--line-height: 0.95;
 
+  /*
+    Nom de l'accueil (maquette validée, #accueil .titre) : sur une seule
+    ligne sur ordinateur, 7,3 % de la largeur de l'écran, entre 40 et 150 px.
+    Sous 861 px, voir la règle plus bas (nom sur deux lignes).
+  */
+  --text-titre-nom: clamp(2.5rem, 7.3vw, 9.375rem);
+  --text-titre-nom--line-height: 0.9;
+
   /* Rayon des panneaux qui se recouvrent (36 px, coins du haut) */
   --radius-panneau: 2.25rem;
 
@@ -96,6 +104,17 @@
 @media (width < 360px) {
   :root {
     --text-titre-1: 2.125rem; /* 34 px */
+  }
+}
+
+/*
+  Nom de l'accueil sous 861 px : deux lignes (FATOU BINTOU / SALL).
+  La taille suit la largeur pour que « FATOU BINTOU » tienne sur une ligne,
+  avec un plafond de 104 px (maquette validée).
+*/
+@media (width < 861px) {
+  :root {
+    --text-titre-nom: min(11vw, 6.5rem);
   }
 }
 
