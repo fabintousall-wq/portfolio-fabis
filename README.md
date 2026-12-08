@@ -20,7 +20,7 @@ Les statuts et contributions ci-dessous distinguent les projets en cours, les ex
 | **Centre KINTÉ** | Stage · Pré-lancement | Structuration de la communication digitale, supports visuels, calendrier éditorial et préparation des contenus |
 | **WEFËS** | Projet académique | Concept d'agence créative, naming, positionnement, identité visuelle et stratégie de communication |
 | **JOJ Dakar 2026** | Projet académique non officiel | Recherche graphique, identité visuelle, mascotte, charte et déclinaisons de supports |
-| **SenGaming** | Projet personnel · En conception | Concept produit, fonctionnalités, cahier des charges, UX/UI et identité visuelle |
+| **SenGaming** | Projet personnel · En conception | Concept produit, fonctionnalités, cahier des charges, UX/UI et identité visuelle · [Prototype front-end](https://github.com/fabintousall-wq/sengaming-test) |
 
 ### Projet numérique consultable
 
