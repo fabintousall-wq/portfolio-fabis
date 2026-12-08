@@ -4,7 +4,7 @@
 
 Ce dépôt contient le code source de mon portfolio personnel **FABIS**. Le site est en cours de développement : il présente progressivement mon parcours, mes domaines d'intervention et une sélection de projets.
 
-> **État du projet : en construction.** Le dépôt est conservé en privé pendant la finalisation du site. Il ne constitue pas encore une version publique définitive du portfolio.
+> **État du projet : en construction.** Le dépôt est public pour permettre la consultation du code et du travail de conception, mais le site n'est pas encore une version finale prête à être utilisé comme portfolio en ligne. Certaines sections et certains parcours restent à terminer.
 
 ## Profil professionnel
 
