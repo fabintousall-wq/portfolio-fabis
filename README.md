@@ -1,24 +1,57 @@
-# FABIS — portfolio personnel
+# Fatou Bintou Sall — Portfolio & projets numériques
 
-Code source du portfolio personnel de **Fatou Bintou Sall**, conçu pour présenter son parcours et ses réalisations dans les domaines de la communication digitale, du community management, du design, de l'UX/UI et des projets numériques.
+**Communication digitale · Stratégie de contenu · Community management · Création visuelle · Conception de projets numériques**
 
-> **Statut : développement en cours.** Ce dépôt est privé. Certaines sections de la page d'accueil sont encore des panneaux de test ; il ne doit pas être considéré comme une version publique finalisée.
+Ce dépôt contient le code source de mon portfolio personnel **FABIS**. Le site est en cours de développement : il présente progressivement mon parcours, mes domaines d'intervention et une sélection de projets.
 
-## Direction du projet
+> **État du projet : en construction.** Le dépôt est conservé en privé pendant la finalisation du site. Il ne constitue pas encore une version publique définitive du portfolio.
 
-Le portfolio est pensé comme une expérience éditoriale et interactive, avec une identité visuelle propre, une navigation par sections et une mise en valeur progressive des expertises et projets.
+## Profil professionnel
 
-## Technologies
+J'évolue dans la communication digitale, avec un intérêt particulier pour la stratégie de contenu, la gestion des réseaux sociaux, la création de contenus et la visibilité des marques. Mon approche associe réflexion stratégique, organisation de projets, design graphique et conception d'expériences numériques.
 
-- Next.js 16
-- React 19
+## Sélection de projets
+
+Les statuts et contributions ci-dessous distinguent les projets en cours, les expériences professionnelles et les travaux académiques.
+
+| Projet | Cadre / statut | Contributions |
+|---|---|---|
+| **Ndajjé Digital** | Projet d'équipe · En cours | Identité visuelle, communication digitale, préparation des formations et suivi du projet |
+| **Centre KINTÉ** | Stage · Pré-lancement | Structuration de la communication digitale, supports visuels, calendrier éditorial et préparation des contenus |
+| **WEFËS** | Projet académique | Concept d'agence créative, naming, positionnement, identité visuelle et stratégie de communication |
+| **JOJ Dakar 2026** | Projet académique non officiel | Recherche graphique, identité visuelle, mascotte, charte et déclinaisons de supports |
+| **SenGaming** | Projet personnel · En conception | Concept produit, fonctionnalités, cahier des charges, UX/UI et identité visuelle |
+
+### Projet numérique consultable
+
+- **[Xolal JOJ — dépôt GitHub](https://github.com/fabintousall-wq/Xolaljoj)** : prototype d'application autour des JOJ Dakar 2026. Le README du dépôt précise les fonctionnalités de démonstration et les limites des données d'exemple.
+
+## Domaines d'intervention
+
+- Communication digitale et stratégie de contenu
+- Community management et animation de communautés
+- Gestion et coordination de projets digitaux
+- Création de contenus visuels et audiovisuels
+- Design graphique et identité visuelle
+- UX/UI et conception de produits numériques
+
+## Outils
+
+- **Réseaux sociaux :** Meta Business Suite
+- **Création graphique :** Canva, Adobe Photoshop, Adobe Illustrator, Figma
+- **Audiovisuel :** CapCut, Adobe Premiere Pro, Adobe After Effects, Filmora
+- **Organisation et collaboration :** Google Workspace
+
+## Technologies utilisées pour le portfolio
+
+- Next.js 16 et React 19
 - TypeScript
 - Tailwind CSS 4
-- GSAP et ScrollTrigger pour les animations
-- Lenis pour le défilement fluide
+- GSAP et ScrollTrigger
+- Lenis
 - shadcn/ui et composants personnalisés
 
-## Démarrer en local
+## Lancer le projet en local
 
 Prérequis : Node.js et npm.
 
@@ -27,9 +60,9 @@ npm install
 npm run dev
 ```
 
-Ouvrir ensuite [http://localhost:3000](http://localhost:3000).
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-Vérifier la compilation :
+Vérifier le projet :
 
 ```bash
 npm run build
@@ -38,8 +71,11 @@ npm run lint
 
 ## État de développement
 
-La base technique, l'identité visuelle, les composants de navigation et l'accueil sont en cours de construction. Les sections de présentation, expertises, projets, parcours et contact doivent être finalisées et relues avant toute publication.
+Les fondations techniques, l'identité visuelle, les composants de navigation et plusieurs sections sont en place. La page d'accueil contient encore des panneaux de test et certains éléments de contenu et de parcours restent à finaliser. La publication publique interviendra après les vérifications de contenu, de responsive design, d'accessibilité et de sécurité.
 
-## Publication
+## Confidentialité et configuration
 
-Conserver ce dépôt privé pendant la phase de construction. Avant de le rendre public, vérifier les contenus personnels, les liens de contact, les ressources visuelles, les fichiers de configuration et l'absence de données sensibles.
+- Ne jamais versionner de fichier `.env`, `.env.local` ni de secret.
+- Les variables d'environnement locales doivent rester dans les fichiers ignorés par Git.
+- Vérifier les droits et les crédits des images, vidéos, polices et autres ressources avant publication.
+- Les informations de projet ne doivent pas être interprétées comme des résultats chiffrés ou des lancements opérationnels.
