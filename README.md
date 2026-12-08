@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FABIS — portfolio personnel
 
-## Getting Started
+Code source du portfolio personnel de **Fatou Bintou Sall**, conçu pour présenter son parcours et ses réalisations dans les domaines de la communication digitale, du community management, du design, de l'UX/UI et des projets numériques.
 
-First, run the development server:
+> **Statut : développement en cours.** Ce dépôt est privé. Certaines sections de la page d'accueil sont encore des panneaux de test ; il ne doit pas être considéré comme une version publique finalisée.
+
+## Direction du projet
+
+Le portfolio est pensé comme une expérience éditoriale et interactive, avec une identité visuelle propre, une navigation par sections et une mise en valeur progressive des expertises et projets.
+
+## Technologies
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- GSAP et ScrollTrigger pour les animations
+- Lenis pour le défilement fluide
+- shadcn/ui et composants personnalisés
+
+## Démarrer en local
+
+Prérequis : Node.js et npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir ensuite [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Vérifier la compilation :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run lint
+```
 
-## Learn More
+## État de développement
 
-To learn more about Next.js, take a look at the following resources:
+La base technique, l'identité visuelle, les composants de navigation et l'accueil sont en cours de construction. Les sections de présentation, expertises, projets, parcours et contact doivent être finalisées et relues avant toute publication.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publication
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Conserver ce dépôt privé pendant la phase de construction. Avant de le rendre public, vérifier les contenus personnels, les liens de contact, les ressources visuelles, les fichiers de configuration et l'absence de données sensibles.
