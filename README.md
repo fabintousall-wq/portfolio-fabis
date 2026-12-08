@@ -6,6 +6,10 @@ Ce dépôt contient le code source de mon portfolio personnel **FABIS**. Le site
 
 > **État du projet : en construction.** Le dépôt est public pour permettre la consultation du code et du travail de conception, mais le site n'est pas encore une version finale prête à être utilisé comme portfolio en ligne. Certaines sections et certains parcours restent à terminer.
 
+## Présentation du profil GitHub
+
+Un texte de présentation prêt à être utilisé comme README de profil est disponible dans [GITHUB_PROFILE_README.md](./GITHUB_PROFILE_README.md). Pour l'afficher automatiquement sur la page principale GitHub, il faudra le placer dans un dépôt dédié portant exactement le nom du compte : `fabintousall-wq`.
+
 ## Profil professionnel
 
 J'évolue dans la communication digitale, avec un intérêt particulier pour la stratégie de contenu, la gestion des réseaux sociaux, la création de contenus et la visibilité des marques. Mon approche associe réflexion stratégique, organisation de projets, design graphique et conception d'expériences numériques.
